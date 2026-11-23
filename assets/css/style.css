@@ -15,7 +15,7 @@
   --gold: #b99a6b;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "Jost", "Helvetica Neue", Arial, sans-serif;
-  --nav-h: 84px;
+  --nav-h: 148px;
   --radius: 18px;
   --shadow-soft: 0 18px 50px -18px rgba(77, 59, 65, 0.25);
   --shadow-card: 0 10px 34px -14px rgba(77, 59, 65, 0.28);
@@ -51,9 +51,9 @@ h1, h2, h3 {
   margin: 0 0 .5em;
 }
 
-h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
-h2 { font-size: clamp(2rem, 4vw, 3rem); }
-h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
+h1 { font-size: clamp(3.1rem, 7vw, 5.8rem); }
+h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
 
 .container {
   width: min(1140px, 92vw);
@@ -111,7 +111,11 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
 }
 
 .brand { display: flex; align-items: center; gap: .8rem; }
-.brand img { height: 62px; width: auto; }
+.brand img { height: 124px; width: auto; transition: height .3s ease; }
+/* po odscrollování se hlavička zmenší, aby nezabírala tolik místa */
+.site-header { transition: box-shadow .3s ease, height .3s ease; }
+.site-header.scrolled { height: 96px; }
+.site-header.scrolled .brand img { height: 78px; }
 
 .main-nav ul {
   display: flex;
@@ -120,7 +124,7 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
   margin: 0; padding: 0;
 }
 .main-nav a {
-  font-size: .82rem;
+  font-size: .9rem;
   font-weight: 400;
   letter-spacing: .22em;
   text-transform: uppercase;
@@ -158,10 +162,14 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
 }
 
 @media (max-width: 900px) {
+  :root { --nav-h: 112px; }
+  .brand img { height: 92px; }
+  .site-header.scrolled { height: 80px; }
+  .site-header.scrolled .brand img { height: 64px; }
   .nav-toggle { display: block; }
   .main-nav {
     position: fixed;
-    top: var(--nav-h);
+    top: 100%;
     left: 0; right: 0;
     background: var(--warm-white);
     border-bottom: 1px solid rgba(139, 111, 118, 0.14);
@@ -235,15 +243,16 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
 
 .hero-grid {
   position: relative;
+  width: min(1280px, 94vw);
   display: grid;
-  grid-template-columns: 1.05fr .95fr;
+  grid-template-columns: .9fr 1.1fr;
   gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
   padding-block: 3rem;
 }
 
 .hero-copy .eyebrow {
-  font-size: .8rem;
+  font-size: .92rem;
   letter-spacing: .38em;
   text-transform: uppercase;
   color: var(--mauve);
@@ -251,14 +260,6 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
 }
 
 .hero-copy h1 { margin-bottom: .3em; }
-
-.hero-copy .hero-sub {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(1.2rem, 2vw, 1.5rem);
-  color: var(--mauve-dark);
-  margin: 0 0 2rem;
-}
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 
@@ -281,10 +282,13 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
 .btn.ghost { color: var(--mauve-dark); }
 .btn.ghost:hover { background: var(--mauve-dark); color: #fff; }
 
-/* Bild-Collage rechts im Hero */
+/* Bild-Collage rechts im Hero — kruhy 1,5× větší; šířka koláže je omezená
+   výškou okna, aby se celá vešla pod hlavičku */
 .hero-collage {
   position: relative;
-  height: clamp(420px, 60vh, 620px);
+  justify-self: end;
+  width: min(100%, calc((100svh - var(--nav-h) - 6svh - 5rem) / .94));
+  aspect-ratio: 1 / .94;
 }
 .hero-collage figure,
 .hero-collage a {
@@ -297,23 +301,23 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
 .hero-collage img { width: 100%; height: 100%; object-fit: cover; }
 /* čtyři kruhy jako na původním webu */
 .hero-collage .c1 {
-  width: 50%; aspect-ratio: 1;
-  top: 0; left: 4%;
+  width: 56%; aspect-ratio: 1;
+  top: 0; left: 0;
   border-radius: 50%;
 }
 .hero-collage .c2 {
-  width: 42%; aspect-ratio: 1;
-  right: 0; top: 10%;
+  width: 47%; aspect-ratio: 1;
+  right: 0; top: 5%;
   border-radius: 50%;
 }
 .hero-collage .c3 {
-  width: 44%; aspect-ratio: 1;
-  left: 12%; bottom: 0;
+  width: 49%; aspect-ratio: 1;
+  left: 7%; bottom: 0;
   border-radius: 50%;
 }
 .hero-collage .c4 {
-  width: 42%; aspect-ratio: 1;
-  right: 3%; bottom: 6%;
+  width: 47%; aspect-ratio: 1;
+  right: 2%; bottom: 3%;
   border-radius: 50%;
   display: block;
   transition: transform .35s ease, box-shadow .35s ease;
@@ -325,7 +329,8 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
 
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-collage { height: 420px; }
+  .hero-collage { width: min(100%, 560px); justify-self: center; }
+  .hero-copy .eyebrow { font-size: .8rem; letter-spacing: .3em; }
 }
 
 /* ---------- Sektionen ---------- */
@@ -340,7 +345,7 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
 
 .section-head { text-align: center; max-width: 720px; margin: 0 auto 3.2rem; }
 .section-head .eyebrow {
-  font-size: .78rem;
+  font-size: .9rem;
   letter-spacing: .38em;
   text-transform: uppercase;
   color: var(--gold);
@@ -536,7 +541,7 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
 .page-hero .lede {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
   margin: 0;
   max-width: 34ch;
 }
@@ -572,6 +577,58 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
   font-style: italic;
   font-size: clamp(1.4rem, 2.6vw, 1.9rem);
   color: var(--mauve-dark);
+}
+
+/* 3D vitrína obrázku (Pilates) — náklon podle myši / scrollu řídí main.js
+   přes proměnné --rx a --ry; bez JS nebo s reduced-motion zůstane rovně. */
+.tilt-stage {
+  perspective: 1100px;
+  display: grid;
+  justify-items: center;
+}
+.tilt {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 30%;
+  position: relative;
+  width: min(640px, 84vw);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+.tilt img,
+.tilt-glare,
+.tilt-frame { border-radius: 999px 999px var(--radius) var(--radius); }
+.tilt img {
+  width: 100%;
+  box-shadow: 0 40px 80px -30px rgba(55, 41, 46, .55);
+  transform: translateZ(40px);
+}
+/* linkový rám za obrázkem — díky translateZ se při náklonu posouvá jinak */
+.tilt-frame {
+  position: absolute;
+  inset: -1.6rem;
+  border: 1px solid var(--sand);
+  transform: translateZ(-30px);
+}
+/* jemný odlesk, který sleduje kurzor */
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(41px);
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, .35), transparent 55%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.tilt-dots { margin-top: 3.2rem; }
+.tilt-dots li { animation: dot-float 3.2s ease-in-out infinite; }
+.tilt-dots li:nth-child(2) { animation-delay: .15s; }
+.tilt-dots li:nth-child(3) { animation-delay: .3s; }
+.tilt-dots li:nth-child(4) { animation-delay: .45s; }
+.tilt-dots li:nth-child(5) { animation-delay: .6s; }
+.tilt-dots li:nth-child(6) { animation-delay: .75s; }
+.tilt-dots li:nth-child(7) { animation-delay: .9s; }
+@keyframes dot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 /* Fragenliste (Pilates) */
@@ -813,6 +870,7 @@ h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
 }
 .reveal.visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
+  .tilt-dots li { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
   .parallax-band { background-attachment: scroll; }
