@@ -829,7 +829,8 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
 @media (max-width: 720px) {
   .footer-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
 }
-.site-footer img { height: 74px; }
+.site-footer img { height: 148px; }
+@media (max-width: 720px) { .site-footer img { height: 120px; } }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 1.4rem; justify-content: center; }
 .footer-nav a {
   color: rgba(255, 255, 255, .8);
