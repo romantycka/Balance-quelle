@@ -546,6 +546,56 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
   max-width: 34ch;
 }
 
+/* Hero galerie: znak z loga + plovoucí kulaté fotky */
+.gallery-hero { min-height: 92svh; }
+.gallery-deco {
+  position: absolute;
+  inset: var(--nav-h) 0 calc(6svh + 8.5rem);
+  z-index: -1;
+  pointer-events: none;
+  /* jemné ztmavení za znakem, aby bílá vynikla na světlém mramoru */
+  background: radial-gradient(ellipse 34% 52% at 50% 50%, rgba(77, 59, 65, .55), transparent 72%);
+}
+.hero-mark {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: clamp(240px, 32vw, 470px);
+  translate: -50% -50%;
+  filter: drop-shadow(0 2px 3px rgba(55, 41, 46, .55)) drop-shadow(0 8px 30px rgba(55, 41, 46, .5));
+  animation: mark-breathe 7s ease-in-out infinite;
+}
+@keyframes mark-breathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.03; }
+}
+.bubble {
+  position: absolute;
+  margin: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 24px 50px -20px rgba(55, 41, 46, .6);
+  /* plování přes vlastnost translate — transform patří JS parallaxu */
+  animation: bubble-float 9s ease-in-out infinite;
+}
+.bubble img { width: 100%; height: 100%; object-fit: cover; }
+.bubble.b1 { width: clamp(120px, 14vw, 220px); left: 8%;  top: 6%; }
+.bubble.b2 { width: clamp(90px, 9vw, 150px);   left: 22%; top: 52%; animation-delay: -3s; animation-duration: 11s; }
+.bubble.b3 { width: clamp(120px, 14vw, 220px); right: 8%; top: 18%; animation-delay: -5s; animation-duration: 10s; }
+.bubble.b4 { width: clamp(90px, 9vw, 150px);   right: 23%; top: 62%; animation-delay: -1s; animation-duration: 12s; }
+@keyframes bubble-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -16px; }
+}
+@media (max-width: 720px) {
+  .gallery-hero { min-height: 80svh; }
+  .hero-mark { width: 62vw; }
+  .bubble.b1 { width: 92px; left: 4%; top: 2%; }
+  .bubble.b3 { width: 92px; right: 4%; top: auto; bottom: 0; }
+  .bubble.b2, .bubble.b4 { display: none; }
+}
+
 /* Preise */
 .price-list {
   max-width: 780px;
@@ -872,6 +922,7 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
 .reveal.visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .tilt-dots li { animation: none; }
+  .hero-mark, .bubble { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
   .parallax-band { background-attachment: scroll; }
