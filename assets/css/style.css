@@ -547,7 +547,8 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
 }
 
 /* Hero galerie: znak z loga + plovoucí kulaté fotky */
-.gallery-hero { min-height: 92svh; }
+/* min. 600 px, aby se vše vešlo i na nízkých oknech (telefon na šířku) */
+.gallery-hero { min-height: max(92svh, 600px); }
 /* stejný krémový závoj jako hero na homepage, bez tmavého přechodu podstránek */
 .gallery-hero::after { content: none; }
 .gallery-hero .hero-veil { z-index: -1; }
@@ -575,13 +576,18 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
 .gallery-deco {
   position: absolute;
   inset: var(--nav-h) 0 calc(6svh + 8.5rem);
+  /* na velmi širokých displejích se kompozice drží u středu */
+  width: min(100%, 1500px);
+  margin-inline: auto;
   z-index: -1;
   pointer-events: none;
+  /* velikosti a pozice uvnitř se řídí rozměry tohoto boxu (cqw/cqh) */
+  container-type: size;
 }
 .hero-mark {
   position: absolute;
   left: 50%; top: 50%;
-  width: clamp(192px, 25.6vw, 376px);
+  width: min(30cqw, 70cqh, 470px);
   translate: -50% -50%;
   /* bílý znak přebarvený na tmavý (na krémovém pozadí), jako logo v hlavičce */
   filter: brightness(0) drop-shadow(0 6px 20px rgba(255, 255, 255, .8));
@@ -604,20 +610,25 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
   animation: bubble-float 9s ease-in-out infinite;
 }
 .bubble img { width: 100%; height: 100%; object-fit: cover; }
-.bubble.b1 { width: clamp(120px, 14vw, 220px); left: 8%;  top: 6%; }
-.bubble.b2 { width: clamp(90px, 9vw, 150px);   left: 22%; top: 52%; animation-delay: -3s; animation-duration: 11s; }
-.bubble.b3 { width: clamp(120px, 14vw, 220px); right: 8%; top: 18%; animation-delay: -5s; animation-duration: 10s; }
-.bubble.b4 { width: clamp(90px, 9vw, 150px);   right: 23%; top: 62%; animation-delay: -1s; animation-duration: 12s; }
+.bubble.b1, .bubble.b3 { width: min(15cqw, 42cqh, 260px); }
+.bubble.b2, .bubble.b4 { width: min(9.5cqw, 27cqh, 170px); }
+/* široký box: velké fotky u krajů, malé blíž ke znaku */
+.bubble.b1 { left: 5%;  top: 4%; }
+.bubble.b2 { left: 21%; top: 56%; animation-delay: -3s; animation-duration: 11s; }
+.bubble.b3 { right: 5%; top: 14%; animation-delay: -5s; animation-duration: 10s; }
+.bubble.b4 { right: 21%; top: 62%; animation-delay: -1s; animation-duration: 12s; }
+/* úzký/vysoký box (telefon, tablet na výšku): znak uprostřed, fotky do rohů */
+@container (aspect-ratio < 1.35) {
+  .hero-mark { width: min(60cqw, 60cqh, 470px); }
+  .bubble.b1, .bubble.b2, .bubble.b3, .bubble.b4 { width: min(24cqw, 20cqh, 220px); }
+  .bubble.b1 { left: 3%;  top: 4%; }
+  .bubble.b3 { left: auto; right: 3%; top: 5%; }
+  .bubble.b2 { left: 6%;  top: auto; bottom: 4%; }
+  .bubble.b4 { left: auto; right: 5%; top: auto; bottom: 0; }
+}
 @keyframes bubble-float {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -16px; }
-}
-@media (max-width: 720px) {
-  .gallery-hero { min-height: 80svh; }
-  .hero-mark { width: 50vw; }
-  .bubble.b1 { width: 92px; left: 4%; top: 2%; }
-  .bubble.b3 { width: 92px; right: 4%; top: auto; bottom: 0; }
-  .bubble.b2, .bubble.b4 { display: none; }
 }
 
 /* Preise */
