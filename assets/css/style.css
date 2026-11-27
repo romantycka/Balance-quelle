@@ -111,7 +111,7 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
 }
 
 .brand { display: flex; align-items: center; gap: .8rem; }
-.brand img { height: 124px; width: auto; transition: height .3s ease; }
+.brand img { height: 124px; width: auto; border-radius: 12px; box-shadow: 0 6px 18px -10px rgba(77, 59, 65, .5); transition: height .3s ease; }
 /* po odscrollování se hlavička zmenší, aby nezabírala tolik místa */
 .site-header { transition: box-shadow .3s ease, height .3s ease; }
 .site-header.scrolled { height: 96px; }
