@@ -585,7 +585,7 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
   translate: -50% -50%;
   /* bílý znak přebarvený na tmavý (na krémovém pozadí), jako logo v hlavičce */
   filter: brightness(0) drop-shadow(0 6px 20px rgba(255, 255, 255, .8));
-  opacity: .85;
+  opacity: .7; /* 70 % černé */
   animation: mark-breathe 7s ease-in-out infinite;
 }
 @keyframes mark-breathe {
