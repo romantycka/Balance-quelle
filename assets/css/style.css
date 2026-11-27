@@ -548,6 +548,29 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
 
 /* Hero galerie: znak z loga + plovoucí kulaté fotky */
 .gallery-hero { min-height: 92svh; }
+/* teplejší tón videa — původní šedá působila smutně */
+.gallery-hero video.bg { filter: sepia(.45) saturate(1.5) hue-rotate(-15deg) brightness(1.06); }
+.gallery-hero::after { background: linear-gradient(to top, rgba(77, 59, 65, .6), rgba(77, 59, 65, .04) 60%); }
+/* nadpis uprostřed; klik plynule sjede na fotky (#fotos) */
+.gallery-hero .container { text-align: center; }
+#fotos { scroll-margin-top: -20px; }
+.hero-jump { display: inline-block; color: #fff; }
+.hero-jump:hover { color: #fff; }
+.hero-jump h1 { margin-bottom: .1em; transition: letter-spacing .4s ease; }
+.hero-jump:hover h1 { letter-spacing: .02em; }
+.jump-arrow {
+  display: block;
+  width: 16px; height: 16px;
+  margin: 0 auto;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 45deg;
+  animation: jump-bounce 2.2s ease-in-out infinite;
+}
+@keyframes jump-bounce {
+  0%, 100% { translate: 0 0; opacity: .7; }
+  50% { translate: 0 8px; opacity: 1; }
+}
 .gallery-deco {
   position: absolute;
   inset: var(--nav-h) 0 calc(6svh + 8.5rem);
@@ -559,7 +582,7 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
 .hero-mark {
   position: absolute;
   left: 50%; top: 50%;
-  width: clamp(240px, 32vw, 470px);
+  width: clamp(192px, 25.6vw, 376px);
   translate: -50% -50%;
   filter: drop-shadow(0 2px 3px rgba(55, 41, 46, .55)) drop-shadow(0 8px 30px rgba(55, 41, 46, .5));
   animation: mark-breathe 7s ease-in-out infinite;
@@ -590,7 +613,7 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
 }
 @media (max-width: 720px) {
   .gallery-hero { min-height: 80svh; }
-  .hero-mark { width: 62vw; }
+  .hero-mark { width: 50vw; }
   .bubble.b1 { width: 92px; left: 4%; top: 2%; }
   .bubble.b3 { width: 92px; right: 4%; top: auto; bottom: 0; }
   .bubble.b2, .bubble.b4 { display: none; }
@@ -922,7 +945,7 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
 .reveal.visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .tilt-dots li { animation: none; }
-  .hero-mark, .bubble { animation: none; }
+  .hero-mark, .bubble, .jump-arrow { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
   .parallax-band { background-attachment: scroll; }
