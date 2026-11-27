@@ -548,12 +548,15 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
 
 /* Hero galerie: znak z loga + plovoucí kulaté fotky */
 .gallery-hero { min-height: 92svh; }
-.gallery-hero::after { background: linear-gradient(to top, rgba(77, 59, 65, .6), rgba(77, 59, 65, .04) 60%); }
+/* stejný krémový závoj jako hero na homepage, bez tmavého přechodu podstránek */
+.gallery-hero::after { content: none; }
+.gallery-hero .hero-veil { z-index: -1; }
 /* nadpis uprostřed; klik plynule sjede na fotky (#fotos) */
 .gallery-hero .container { text-align: center; }
 #fotos { scroll-margin-top: -20px; }
-.hero-jump { display: inline-block; color: #fff; }
-.hero-jump:hover { color: #fff; }
+.hero-jump { display: inline-block; color: var(--mauve-deep); }
+.hero-jump:hover { color: var(--mauve-dark); }
+.gallery-hero .hero-jump h1 { color: inherit; }
 .hero-jump h1 { margin-bottom: .1em; transition: letter-spacing .4s ease; }
 .hero-jump:hover h1 { letter-spacing: .02em; }
 .jump-arrow {
@@ -574,15 +577,15 @@ h3 { font-size: clamp(1.6rem, 2.7vw, 2.1rem); }
   inset: var(--nav-h) 0 calc(6svh + 8.5rem);
   z-index: -1;
   pointer-events: none;
-  /* jemné ztmavení za znakem, aby bílá vynikla na světlém mramoru */
-  background: radial-gradient(ellipse 34% 52% at 50% 50%, rgba(77, 59, 65, .55), transparent 72%);
 }
 .hero-mark {
   position: absolute;
   left: 50%; top: 50%;
   width: clamp(192px, 25.6vw, 376px);
   translate: -50% -50%;
-  filter: drop-shadow(0 2px 3px rgba(55, 41, 46, .55)) drop-shadow(0 8px 30px rgba(55, 41, 46, .5));
+  /* bílý znak přebarvený na tmavý (na krémovém pozadí), jako logo v hlavičce */
+  filter: brightness(0) drop-shadow(0 6px 20px rgba(255, 255, 255, .8));
+  opacity: .85;
   animation: mark-breathe 7s ease-in-out infinite;
 }
 @keyframes mark-breathe {
