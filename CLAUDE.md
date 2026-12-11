@@ -57,6 +57,10 @@ framework, žádný build — co je v repu, to se servíruje.
   prvcích = JS parallax (main.js). Vše respektuje prefers-reduced-motion.
 - Videa na pozadí (assets/video/) jsou z původního Wix webu, zpomalená přes
   `data-rate` atribut (main.js nastavuje playbackRate).
+- Písma jsou lokálně v assets/fonts/ (@font-face na začátku style.css).
+  Google Fonts nikdy nenačítat z CDN (DSGVO, riziko Abmahnung).
+- Mapa Google se načte až po kliknutí na „Karte laden“ (main.js). Žádný
+  externí iframe/skript nevkládat napřímo bez souhlasu.
 - Obrázky: assets/img/web/ = optimalizované pro web (používat tyto);
   assets/img/original/ = archiv originálů z Wixu (nemazat, nepoužívat přímo).
 - Kontaktní formulář = mailto na aranka.pilates@web.de (statický web nemá
@@ -85,9 +89,10 @@ Když `git push` selže na autentizaci, proveď uživatele přes `gh auth login`
 ## Co ještě čeká
 
 - Sekce Yoga (až Aranka dodá texty/ceny/fotky).
-- Před nasazením na doménu: Aranka musí zkontrolovat datenschutz.html
-  (vynechané odstavce o Wix hostingu a Google Analytics; přibyl Google Maps
-  embed) — v souboru je komentář.
+- Aranka by měla přečíst datenschutz.html — 11. 12. 2026 ji Claude na výslovný
+  pokyn uživatele přepsal (GitHub Pages, Cloudflare, lokální písma, Google Maps
+  za klikem, aktuální práva a právní základy). Při každé nové externí službě
+  (embed, analytika, písma z CDN…) je nutné Datenschutz doplnit.
 - Zprovoznění administrace na větvi `cms`: OAuth proxy (Cloudflare Worker),
   GitHub OAuth App, účet pro Aranku, merge do main. Postup v ADMIN.md
   (na větvi `cms`). Vyžaduje uživatelovy účty — sám to nedokončíš.
