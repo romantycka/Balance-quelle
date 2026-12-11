@@ -114,3 +114,13 @@ form?.addEventListener("submit", (e) => {
   );
   window.location.href = `mailto:aranka.pilates@web.de?subject=${subject}&body=${body}`;
 });
+
+// Mapa: iframe Google Maps se vloží až po kliknutí na „Karte laden" (DSGVO)
+document.querySelector(".map-consent button")?.addEventListener("click", (e) => {
+  const box = e.currentTarget.closest(".map-consent");
+  const iframe = document.createElement("iframe");
+  iframe.src = box.dataset.mapSrc;
+  iframe.title = "Karte – Balance Quelle, Ahornallee 36, 86899 Landsberg am Lech";
+  iframe.allowFullscreen = true;
+  box.replaceWith(iframe);
+});
