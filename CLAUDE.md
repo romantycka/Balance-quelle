@@ -11,8 +11,8 @@ framework, žádný build — co je v repu, to se servíruje.
 
 - Náhled: https://romantycka.github.io/Balance-quelle/ (GitHub Pages, auto-deploy z main)
 - Ostrá doména: https://balance-quelle.com (od 1. 12. 2026; soubor CNAME v repu,
-  github.io adresa na ni přesměrovává). DNS: Wix → po dokončení převodu
-  registrátora do Webglobe přepnout NS na Cloudflare (ace/zita.ns.cloudflare.com).
+  github.io adresa na ni přesměrovává). Registrátor Webglobe, DNS v Cloudflare
+  (NS ace/zita.ns.cloudflare.com od 11. 12. 2026, SSL režim Full, web proxied).
   E-mail domény je na Seznam Email Profi — MX záznamy nikdy neměnit.
 - Majitel repa a spolupráce: uživatel (česky); Aranka žije v Německu
 
@@ -83,10 +83,6 @@ Když `git push` selže na autentizaci, proveď uživatele přes `gh auth login`
 (účet **romantycka**, protokol HTTPS). Neřeš to za něj tokenem v kódu.
 
 ## Co ještě čeká
-
-- Po dokončení převodu domény Wix → Webglobe (pendingTransfer od 30. 11. 2026)
-  nastavit ve Webglobe (admin.webglobe.cz, doména → DNS servery → Vlastní DNS)
-  nameservery ace.ns.cloudflare.com + zita.ns.cloudflare.com.
 
 - Sekce Yoga (až Aranka dodá texty/ceny/fotky).
 - Před nasazením na doménu: Aranka musí zkontrolovat datenschutz.html
